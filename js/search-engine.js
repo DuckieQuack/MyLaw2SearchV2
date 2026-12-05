@@ -83,7 +83,7 @@ async function searchAllSources(rawQuery, activeFilter = 'all') {
   // 2. Determine which JSON shards to fetch
   let targetShards = manifest.shards || [];
   if (activeFilter !== 'all') {
-    targetShards = targetShards.filter(s => s.id === activeFilter);
+    targetShards = targetShards.filter(s => s.id === activeFilter || s.category === activeFilter);
   } else if (cleanQuery) {
     const triggered = targetShards.filter(s =>
       (s.triggers || []).some(t => expandedTerms.some(term => term.includes(t) || t.includes(term)))
@@ -99,7 +99,7 @@ async function searchAllSources(rawQuery, activeFilter = 'all') {
   if (!cleanQuery) {
     return {
       triage: null,
-      results: allStatutes.slice(0, 12).map(item => ({ ...item, _score: 50, _pinned: false }))
+      results: allStatutes.slice(0, 20).map(item => ({ ...item, _score: 50, _pinned: false }))
     };
   }
 

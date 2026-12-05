@@ -1,93 +1,257 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V1 → V2 JSON Shard Converter — MyLaw2Search V2</title>
-  <link rel="stylesheet" href="css/app.css" />
-  <style>
-    .conv-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    textarea.code-area {
-      width: 100%;
-      min-height: 210px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 13px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #ffffff;
-      resize: vertical;
+/* js/converter.js — V1-to-V2 Merger & Deduplicator (Supports nyLawUrl, sec/name/desc, & Quick Triage IDs) */
+
+const SHARD_DEFAULTS = {
+  'ny-vtl': { state: 'New York', filename: 'ny-vtl.json', path: 'data/ny-vtl.json', rootCrumb: 'NY VTL' },
+  'ny-penal': { state: 'New York', filename: 'ny-penal-cpl.json', path: 'data/ny-penal-cpl.json', rootCrumb: 'NY Penal / CPL' },
+  'dot': { state: 'Federal (DOT/FMCSA)', filename: 'dot-fmcsa.json', path: 'data/dot-fmcsa.json', rootCrumb: 'Title 49 CFR' },
+  'federal': { state: 'Federal', filename: 'federal-code.json', path: 'data/federal-code.json', rootCrumb: 'U.S. Code' },
+  'local': { state: 'New York (Municipal)', filename: 'local-municipal.json', path: 'data/local-municipal.json', rootCrumb: 'Municipal Code' }
+};
+
+function loadJsFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('v1Input').value = e.target.result || '';
+    const statusEl = document.getElementById('convStatus');
+    statusEl.className = 'status-pill';
+    statusEl.textContent = `Loaded ${file.name} (${Math.round(file.size / 1024)} KB)`;
+  };
+  reader.readAsText(file);
+}
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+}
+
+function normalizeCitationKey(cit) {
+  return String(cit || '')
+    .toLowerCase()
+    .replace(/^(ny\s+|new\s+york\s+|federal\s+|us\s+|u\.s\.\s*)/g, '')
+    .replace(/[^a-z0-9.]/g, '');
+}
+
+function extractRecordsFromV1Code(rawCode) {
+  const sandboxWindow = {};
+  const wrapped = `
+    const window = sandboxWindow;
+    const self = sandboxWindow;
+
+    // V1 URL helper functions reconstructed for offline migration
+    function nyLawUrl(code, sec) {
+      const cleanSec = String(sec || '').replace(/^§+\\s*/, '').trim();
+      return 'https://nysenate.gov' + encodeURIComponent(code || 'VAT') + '/' + encodeURIComponent(cleanSec);
     }
-    .controls-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
-    select.shard-select {
-      padding: 9px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      font-weight: 600;
-      background: #fff;
+    function cfrUrl(title, part, sec) {
+      if (sec) return 'https://ecfr.gov' + title + '/part-' + part + '/section-' + sec;
+      return 'https://ecfr.gov' + title + '/part-' + part;
     }
-    .status-pill { font-size: 13px; font-weight: 600; color: var(--green); }
-    .error-pill { font-size: 13px; font-weight: 600; color: var(--danger); }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand">MyLaw<span>2</span>Search <span class="badge-v2">V2 Converter</span></a>
-      <div class="topbar-actions">
-        <a href="index.html" class="pill-btn" style="text-decoration:none;">← Back to Search</a>
-      </div>
-    </div>
-  </header>
+    function ecfrUrl(title, part, sec) { return cfrUrl(title, part, sec); }
+    function uscUrl(title, sec) {
+      return 'https://cornell.edu' + title + '/' + sec;
+    }
 
-  <main class="container">
-    <article class="card" style="padding: 24px;">
-      <div class="card-meta">Data Migration Utility</div>
-      <h1 style="margin: 6px 0 8px; font-size: 1.55rem;">Convert V1 <code>.js</code> Statute Files to V2 <code>.json</code> Shards</h1>
-      <p style="font-size: 14px; color: #5f6368; margin-top: 0;">
-        Paste or upload any V1 file (<code>laws.js</code>, <code>ny_traffic_violations.js</code>, <code>ny_penal_and_cpl.js</code>, or <code>dot_regulations.js</code>) below to export clean V2 JSON.
-      </p>
+    ${rawCode}
 
-      <div class="conv-grid">
-        <div>
-          <label for="v1Input" style="font-weight:700; font-size:13px; display:block; margin-bottom:6px;">
-            1. Paste V1 JavaScript File Contents (or pick .js file):
-          </label>
-          <div class="controls-row" style="margin-top:0;">
-            <input type="file" id="jsFilePicker" accept=".js,.json,.txt" onchange="loadJsFile(event)" />
-          </div>
-          <textarea id="v1Input" class="code-area" placeholder="Paste window.STATUTE_TREE = [...] or const NY_TRAFFIC_VIOLATIONS = [...] here..."></textarea>
-        </div>
+    return {
+      windowObj: sandboxWindow,
+      locals: [
+        typeof STATUTE_TREE !== 'undefined' ? STATUTE_TREE : null,
+        typeof NY_TRAFFIC_VIOLATIONS !== 'undefined' ? NY_TRAFFIC_VIOLATIONS : null,
+        typeof NY_PENAL_AND_CPL !== 'undefined' ? NY_PENAL_AND_CPL : null,
+        typeof DOT_REGULATIONS !== 'undefined' ? DOT_REGULATIONS : null,
+        typeof LAWS !== 'undefined' ? LAWS : null,
+        typeof laws !== 'undefined' ? laws : null
+      ].filter(Boolean)
+    };
+  `;
 
-        <div class="controls-row">
-          <label for="targetShard" style="font-weight:700; font-size:13px;">2. Target V2 Shard:</label>
-          <select id="targetShard" class="shard-select">
-            <option value="ny-vtl">data/ny-vtl.json (Traffic / VTL)</option>
-            <option value="ny-penal">data/ny-penal-cpl.json (Penal &amp; Criminal)</option>
-            <option value="dot">data/dot-fmcsa.json (DOT / FMCSA)</option>
-            <option value="federal">data/federal-code.json (Federal Code)</option>
-            <option value="local">data/local-municipal.json (Local &amp; Municipal)</option>
-          </select>
+  const runner = new Function('sandboxWindow', wrapped);
+  const result = runner(sandboxWindow);
 
-          <button class="action-btn primary" onclick="convertV1ToV2()">⚡ Convert to V2 JSON</button>
-          <span id="convStatus" class="status-pill"></span>
-        </div>
+  let collected = [];
+  for (const item of result.locals) {
+    if (Array.isArray(item)) collected = collected.concat(item);
+  }
+  for (const val of Object.values(result.windowObj)) {
+    if (Array.isArray(val)) collected = collected.concat(val);
+  }
 
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
-            <label for="v2Output" style="font-weight:700; font-size:13px;">3. Clean V2 JSON Output:</label>
-            <div style="display:flex; gap:8px;">
-              <button class="card-btn" id="copyJsonBtn" onclick="copyJsonOutput()">📋 Copy JSON</button>
-              <button class="card-btn read-btn" onclick="downloadJsonOutput()">⬇️ Download .json File</button>
-            </div>
-          </div>
-          <textarea id="v2Output" class="code-area" readonly placeholder="Converted V2 JSON array will appear here..."></textarea>
-        </div>
-      </div>
-    </article>
-  </main>
+  if (collected.length === 0) {
+    const parsed = JSON.parse(rawCode);
+    if (Array.isArray(parsed)) collected = parsed;
+  }
 
-  <script src="js/converter.js"></script>
-</body>
-</html>
+  return collected;
+}
+
+function normalizeRecord(raw, shardKey, idx) {
+  const meta = SHARD_DEFAULTS[shardKey] || SHARD_DEFAULTS['ny-vtl'];
+
+  // Supports V1 fields (sec, name, desc, url) AND standard fields (citation, title, summary, officialUrl)
+  const citation = String(raw.sec || raw.citation || raw.code || raw.section || raw.statute || `Section ${idx + 1}`).trim();
+  const title = String(raw.name || raw.title || raw.offense || citation).trim();
+  const summary = String(raw.desc || raw.summary || raw.description || raw.text || '').trim();
+  const fullText = String(raw.fullText || raw.full_text || raw.desc || raw.text || raw.body || summary).trim();
+  const penalties = String(raw.penalties || raw.penalty || raw.fine || raw.punishment || '').trim();
+  const officialUrl = String(raw.officialUrl || raw.url || raw.link || '').trim();
+
+  let keywords = [];
+  if (Array.isArray(raw.keywords)) {
+    keywords = raw.keywords.map(k => String(k).toLowerCase().trim()).filter(Boolean);
+  } else if (typeof raw.keywords === 'string') {
+    keywords = raw.keywords.split(',').map(k => k.toLowerCase().trim()).filter(Boolean);
+  }
+
+  const autoTags = [citation.toLowerCase(), ...title.toLowerCase().split(/\s+/).filter(w => w.length > 3)];
+  keywords = Array.from(new Set([...keywords, ...autoTags]));
+
+  const idBase = slugify(`${shardKey}-${citation}-${title}`) || `${shardKey}-item-${idx + 1}`;
+
+  return {
+    id: raw.id || idBase,
+    citation,
+    title,
+    jurisdiction: shardKey,
+    state: raw.state || meta.state,
+    breadcrumbs: Array.isArray(raw.breadcrumbs) && raw.breadcrumbs.length
+      ? raw.breadcrumbs
+      : [meta.rootCrumb, citation],
+    summary: summary || title,
+    fullText: fullText || summary || title,
+    penalties,
+    keywords,
+    officialUrl
+  };
+}
+
+async function fetchExistingShard(shardKey) {
+  const meta = SHARD_DEFAULTS[shardKey];
+  if (!meta) return [];
+  try {
+    const res = await fetch(`${meta.path}?t=${Date.now()}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function convertV1ToV2() {
+  const rawCode = document.getElementById('v1Input').value.trim();
+  const shardKey = document.getElementById('targetShard').value;
+  const statusEl = document.getElementById('convStatus');
+  const outputEl = document.getElementById('v2Output');
+
+  if (!rawCode) {
+    statusEl.className = 'error-pill';
+    statusEl.textContent = 'Paste your V1 .js file contents first.';
+    return;
+  }
+
+  try {
+    statusEl.className = 'status-pill';
+    statusEl.textContent = 'Merging with existing V2 starter shard...';
+
+    const existingRecords = await fetchExistingShard(shardKey);
+    const rawItems = extractRecordsFromV1Code(rawCode);
+    if (!rawItems.length) {
+      throw new Error('No statute array found in pasted code.');
+    }
+
+    const convertedV1 = [];
+    rawItems.forEach((entry, i) => {
+      // If entry is a category wrapper with nested items/laws/substatutes, flatten them
+      const subs = entry.substatutes || entry.subStatutes || entry.children || entry.items || entry.laws || [];
+      if (Array.isArray(subs) && subs.length > 0 && !entry.sec && !entry.citation) {
+        subs.forEach((sub, sIdx) => {
+          convertedV1.push(normalizeRecord({
+            ...sub,
+            state: sub.state || entry.state,
+            officialUrl: sub.officialUrl || sub.url || entry.officialUrl || entry.url,
+            breadcrumbs: [
+              SHARD_DEFAULTS[shardKey].rootCrumb,
+              entry.name || entry.title || 'Category',
+              sub.sec || sub.citation || sub.name || `Item ${sIdx + 1}`
+            ]
+          }, shardKey, `${i}-${sIdx}`));
+        });
+      } else {
+        convertedV1.push(normalizeRecord(entry, shardKey, i));
+        if (Array.isArray(subs) && subs.length > 0) {
+          subs.forEach((sub, sIdx) => {
+            convertedV1.push(normalizeRecord({
+              ...sub,
+              state: sub.state || entry.state,
+              officialUrl: sub.officialUrl || sub.url || entry.officialUrl || entry.url,
+              breadcrumbs: [
+                SHARD_DEFAULTS[shardKey].rootCrumb,
+                entry.sec || entry.citation || entry.name || 'Section',
+                sub.sec || sub.citation || sub.name || `Sub ${sIdx + 1}`
+              ]
+            }, shardKey, `${i}-${sIdx}`));
+          });
+        }
+      }
+    });
+
+    const seenIds = new Set();
+    const seenCitations = new Set();
+    const merged = [];
+
+    for (const starter of existingRecords) {
+      seenIds.add(starter.id);
+      seenCitations.add(normalizeCitationKey(starter.citation));
+      merged.push(starter);
+    }
+
+    let addedCount = 0;
+    for (const candidate of convertedV1) {
+      const citKey = normalizeCitationKey(candidate.citation);
+      if (seenIds.has(candidate.id) || (citKey && seenCitations.has(citKey))) {
+        continue;
+      }
+      seenIds.add(candidate.id);
+      if (citKey) seenCitations.add(citKey);
+      merged.push(candidate);
+      addedCount++;
+    }
+
+    outputEl.value = JSON.stringify(merged, null, 2);
+    statusEl.className = 'status-pill';
+    statusEl.textContent = `✓ Merged! Kept ${existingRecords.length} starter items + added ${addedCount} new V1 statutes (${merged.length} total).`;
+  } catch (err) {
+    statusEl.className = 'error-pill';
+    statusEl.textContent = `Error: ${err.message}`;
+  }
+}
+
+function copyJsonOutput() {
+  const text = document.getElementById('v2Output').value;
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyJsonBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy JSON'; }, 1600);
+  });
+}
+
+function downloadJsonOutput() {
+  const text = document.getElementById('v2Output').value;
+  if (!text) return;
+  const shardKey = document.getElementById('targetShard').value;
+  const filename = SHARD_DEFAULTS[shardKey]?.filename || 'converted-shard.json';
+  const blob = new Blob([text], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}

@@ -93,7 +93,6 @@ function extractRecordsFromV1Code(rawCode) {
 function normalizeRecord(raw, shardKey, idx) {
   const meta = SHARD_DEFAULTS[shardKey] || SHARD_DEFAULTS['ny-vtl'];
 
-  // Supports V1 fields (sec, name, desc, url) AND standard fields (citation, title, summary, officialUrl)
   const citation = String(raw.sec || raw.citation || raw.code || raw.section || raw.statute || `Section ${idx + 1}`).trim();
   const title = String(raw.name || raw.title || raw.offense || citation).trim();
   const summary = String(raw.desc || raw.summary || raw.description || raw.text || '').trim();
@@ -167,7 +166,6 @@ async function convertV1ToV2() {
 
     const convertedV1 = [];
     rawItems.forEach((entry, i) => {
-      // If entry is a category wrapper with nested items/laws/substatutes, flatten them
       const subs = entry.substatutes || entry.subStatutes || entry.children || entry.items || entry.laws || [];
       if (Array.isArray(subs) && subs.length > 0 && !entry.sec && !entry.citation) {
         subs.forEach((sub, sIdx) => {

@@ -129,5 +129,11 @@
   <script src="js/reader-drawer.js"></script>
   <script src="js/search-engine.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/ads.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>

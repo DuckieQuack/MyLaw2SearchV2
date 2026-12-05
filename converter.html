@@ -1,5 +1,3 @@
-/* js/converter.js — V1-to-V2 Merger & Deduplicator (Supports nyLawUrl, sec/name/desc, & Quick Triage IDs) */
-
 const SHARD_DEFAULTS = {
   'ny-vtl': { state: 'New York', filename: 'ny-vtl.json', path: 'data/ny-vtl.json', rootCrumb: 'NY VTL' },
   'ny-penal': { state: 'New York', filename: 'ny-penal-cpl.json', path: 'data/ny-penal-cpl.json', rootCrumb: 'NY Penal / CPL' },
@@ -41,8 +39,6 @@ function extractRecordsFromV1Code(rawCode) {
   const wrapped = `
     const window = sandboxWindow;
     const self = sandboxWindow;
-
-    // V1 URL helper functions reconstructed for offline migration
     function nyLawUrl(code, sec) {
       const cleanSec = String(sec || '').replace(/^§+\\s*/, '').trim();
       return 'https://nysenate.gov' + encodeURIComponent(code || 'VAT') + '/' + encodeURIComponent(cleanSec);
@@ -55,9 +51,7 @@ function extractRecordsFromV1Code(rawCode) {
     function uscUrl(title, sec) {
       return 'https://cornell.edu' + title + '/' + sec;
     }
-
     ${rawCode}
-
     return {
       windowObj: sandboxWindow,
       locals: [
@@ -70,10 +64,8 @@ function extractRecordsFromV1Code(rawCode) {
       ].filter(Boolean)
     };
   `;
-
   const runner = new Function('sandboxWindow', wrapped);
   const result = runner(sandboxWindow);
-
   let collected = [];
   for (const item of result.locals) {
     if (Array.isArray(item)) collected = collected.concat(item);
@@ -81,18 +73,15 @@ function extractRecordsFromV1Code(rawCode) {
   for (const val of Object.values(result.windowObj)) {
     if (Array.isArray(val)) collected = collected.concat(val);
   }
-
   if (collected.length === 0) {
     const parsed = JSON.parse(rawCode);
     if (Array.isArray(parsed)) collected = parsed;
   }
-
   return collected;
 }
 
 function normalizeRecord(raw, shardKey, idx) {
   const meta = SHARD_DEFAULTS[shardKey] || SHARD_DEFAULTS['ny-vtl'];
-
   const citation = String(raw.sec || raw.citation || raw.code || raw.section || raw.statute || `Section ${idx + 1}`).trim();
   const title = String(raw.name || raw.title || raw.offense || citation).trim();
   const summary = String(raw.desc || raw.summary || raw.description || raw.text || '').trim();
@@ -109,7 +98,6 @@ function normalizeRecord(raw, shardKey, idx) {
 
   const autoTags = [citation.toLowerCase(), ...title.toLowerCase().split(/\s+/).filter(w => w.length > 3)];
   keywords = Array.from(new Set([...keywords, ...autoTags]));
-
   const idBase = slugify(`${shardKey}-${citation}-${title}`) || `${shardKey}-item-${idx + 1}`;
 
   return {
@@ -118,9 +106,7 @@ function normalizeRecord(raw, shardKey, idx) {
     title,
     jurisdiction: shardKey,
     state: raw.state || meta.state,
-    breadcrumbs: Array.isArray(raw.breadcrumbs) && raw.breadcrumbs.length
-      ? raw.breadcrumbs
-      : [meta.rootCrumb, citation],
+    breadcrumbs: Array.isArray(raw.breadcrumbs) && raw.breadcrumbs.length ? raw.breadcrumbs : [meta.rootCrumb, citation],
     summary: summary || title,
     fullText: fullText || summary || title,
     penalties,
@@ -157,7 +143,6 @@ async function convertV1ToV2() {
   try {
     statusEl.className = 'status-pill';
     statusEl.textContent = 'Merging with existing V2 starter shard...';
-
     const existingRecords = await fetchExistingShard(shardKey);
     const rawItems = extractRecordsFromV1Code(rawCode);
     if (!rawItems.length) {

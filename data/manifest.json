@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "shards": [
+    {
+      "id": "dot",
+      "file": "data/dot-fmcsa.json",
+      "label": "DOT / FMCSA Regulations",
+      "triggers": ["49 cfr", "cfr", "dot", "fmcsa", "cdl", "hos", "hours of service", "logbook", "eld", "395", "396", "391", "inspection", "dvir", "medical card", "truck", "commercial"]
+    },
+    {
+      "id": "ny-vtl",
+      "file": "data/ny-vtl.json",
+      "label": "New York Vehicle & Traffic Law",
+      "triggers": ["vtl", "traffic", "speeding", "1180", "dwi", "dwai", "1192", "ebike", "e-bike", "102-c", "license", "ticket", "points", "parking", "mph"]
+    },
+    {
+      "id": "ny-penal",
+      "file": "data/ny-penal-cpl.json",
+      "label": "New York Penal Law & CPL",
+      "triggers": ["penal", "cpl", "assault", "120", "larceny", "155", "weapons", "265", "arrest", "felony", "misdemeanor", "possession"]
+    },
+    {
+      "id": "federal",
+      "file": "data/federal-code.json",
+      "label": "U.S. Code & Constitutional Law",
+      "triggers": ["usc", "u.s.c.", "constitution", "amendment", "4th amendment", "fourth amendment", "search", "seizure", "federal", "civil rights", "1983"]
+    }
+  ]
+}

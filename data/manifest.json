@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "shards": [
     {
       "id": "dot",
@@ -27,9 +27,45 @@
     },
     {
       "id": "local",
+      "category": "local",
       "file": "data/local-municipal.json",
-      "label": "Local & Municipal Ordinances",
-      "triggers": ["local", "municipal", "ordinance", "city", "county", "binghamton", "broome", "nyc", "new york city", "noise", "alternate side", "winter parking", "truck route"]
+      "label": "Local & Municipal (Southern Tier & NYC)",
+      "triggers": ["local", "municipal", "ordinance", "city", "county", "binghamton", "broome", "johnson city", "endicott", "vestal", "union", "tioga", "tompkins", "chemung", "steuben", "chenango", "delaware", "schuyler", "nyc", "new york city", "noise", "alternate side", "winter parking", "truck route"]
+    },
+    {
+      "id": "ny-hudson-li",
+      "category": "local",
+      "file": "data/ny-hudson-li.json",
+      "label": "Hudson Valley & Long Island Counties",
+      "triggers": ["westchester", "rockland", "orange county", "dutchess", "ulster", "putnam", "sullivan", "nassau", "suffolk", "long island", "hudson valley", "yonkers", "white plains"]
+    },
+    {
+      "id": "ny-capital-adirondack",
+      "category": "local",
+      "file": "data/ny-capital-adirondack.json",
+      "label": "Capital Region & North Country Counties",
+      "triggers": ["albany", "schenectady", "rensselaer", "saratoga", "warren", "washington county", "clinton", "essex", "franklin", "st lawrence", "jefferson", "lewis", "troy", "watertown", "plattsburgh"]
+    },
+    {
+      "id": "ny-central-mohawk",
+      "category": "local",
+      "file": "data/ny-central-mohawk.json",
+      "label": "Central NY & Mohawk Valley Counties",
+      "triggers": ["onondaga", "oneida", "oswego", "cayuga", "madison", "cortland", "herkimer", "fulton", "montgomery", "otsego", "schoharie", "syracuse", "utica", "rome", "auburn", "oneonta"]
+    },
+    {
+      "id": "ny-finger-lakes",
+      "category": "local",
+      "file": "data/ny-finger-lakes.json",
+      "label": "Finger Lakes Counties",
+      "triggers": ["monroe", "ontario", "wayne", "seneca", "yates", "livingston", "genesee", "orleans", "wyoming", "rochester", "canandaigua", "geneva"]
+    },
+    {
+      "id": "ny-western",
+      "category": "local",
+      "file": "data/ny-western.json",
+      "label": "Western New York Counties",
+      "triggers": ["erie", "niagara", "chautauqua", "cattaraugus", "allegany", "buffalo", "niagara falls", "jamestown", "olean"]
     }
   ]
 }

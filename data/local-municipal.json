@@ -1,0 +1,54 @@
+[
+  {
+    "id": "local-binghamton-400-35",
+    "citation": "Binghamton City Code § 400-35",
+    "title": "Alternate-Side & Winter Overnight Street Parking",
+    "jurisdiction": "local",
+    "state": "City of Binghamton, NY",
+    "breadcrumbs": ["City of Binghamton Code", "Part II", "Chapter 400 (Vehicles & Traffic)", "§ 400-35"],
+    "summary": "Regulates alternate-side parking and seasonal winter overnight parking restrictions across City of Binghamton streets to allow snowplowing and street maintenance.",
+    "fullText": "During winter enforcement periods (typically December 1 through March 31) and on designated alternate-side streets, vehicles must park on the odd-numbered side of the street on odd calendar days and the even-numbered side on even calendar days between 5:00 p.m. and 5:00 p.m. the following day, unless otherwise posted by official municipal signage.",
+    "penalties": "Municipal parking citation fine and potential vehicle towing/impoundment at owner's expense during declared snow emergencies.",
+    "keywords": ["binghamton", "alternate side", "winter parking", "overnight parking", "snow emergency", "400-35", "parking ticket", "municipal"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-binghamton-292-4",
+    "citation": "Binghamton City Code § 292-4",
+    "title": "Unreasonable Noise & Amplified Sound Prohibitions",
+    "jurisdiction": "local",
+    "state": "City of Binghamton, NY",
+    "breadcrumbs": ["City of Binghamton Code", "Part II", "Chapter 292 (Noise)", "§ 292-4"],
+    "summary": "Prohibits unreasonably loud, disturbing, or unnecessary noise—including amplified music, horns, and late-night residential disturbances—that interferes with neighborhood peace.",
+    "fullText": "No person shall make, continue, or cause to be made or continued any unreasonable noise within the City of Binghamton. Prima facie violations include operating any radio, musical instrument, sound amplifier, or similar device between 10:00 p.m. and 7:00 a.m. in such a manner as to be plainly audible across a real property boundary or at a distance of 50 feet from a motor vehicle.",
+    "penalties": "Code enforcement or police appearance ticket; escalating municipal fines per offense upon conviction in Binghamton City Court.",
+    "keywords": ["binghamton", "noise ordinance", "loud music", "292-4", "quiet hours", "disturbance", "local ordinance"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-broome-county-code",
+    "citation": "Broome County Charter & Code",
+    "title": "Broome County Local Laws, Parks & Administrative Ordinances",
+    "jurisdiction": "local",
+    "state": "Broome County, NY",
+    "breadcrumbs": ["Broome County Code", "Charter & Administrative Code", "Local Laws"],
+    "summary": "Official county-level ordinances governing Broome County parks, public facilities, consumer protection, solid waste/landfill rules, and county highway permits.",
+    "fullText": "Encompasses all enacted Local Laws of Broome County, New York, including County Park hours and conduct rules (Chapter 158), Highway work and overweight permit regulations, and County Sanitary Code enforcement.",
+    "penalties": "Civil penalties, permit revocation, or violation fines enforceable in local town, village, or city courts within Broome County.",
+    "keywords": ["broome county", "county code", "county parks", "local law", "ordinance", "highway permit"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-nyc-admin-code",
+    "citation": "NYC Admin. Code & Traffic Rules (34 RCNY)",
+    "title": "New York City Local Laws & NYC DOT Traffic Regulations",
+    "jurisdiction": "local",
+    "state": "New York City, NY",
+    "breadcrumbs": ["NYC Administrative Code", "Title 19 (Transportation)", "34 RCNY Chapter 4"],
+    "summary": "Governs New York City-specific traffic rules (such as no right turn on red unless posted, commercial truck routes, and bus lane cameras) and municipal code enforcement.",
+    "fullText": "Pursuant to New York Vehicle and Traffic Law § 1642, New York City establishes distinct local traffic regulations under Title 34 of the Rules of the City of New York (34 RCNY), including a default prohibition on right turns at steady red signals citywide unless a sign explicitly permits the turn, strict designated truck route corridors, and a 25 mph default citywide speed limit.",
+    "penalties": "Adjudicated through the NYC Department of Finance Parking Violations Bureau or NYS DMV Traffic Violations Bureau (TVB).",
+    "keywords": ["nyc", "new york city", "right on red", "truck route", "34 rcny", "nyc admin code", "parking violations"],
+    "officialUrl": "https://amlegal.com"
+  }
+]

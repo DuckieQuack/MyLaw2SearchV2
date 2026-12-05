@@ -1,0 +1,15 @@
+[
+  {
+    "id": "fed-const-amend-4",
+    "citation": "U.S. Const. Amend. IV",
+    "title": "Fourth Amendment — Search and Seizure",
+    "jurisdiction": "federal",
+    "state": "U.S. Constitution",
+    "breadcrumbs": ["U.S. Constitution", "Bill of Rights", "Amendment IV"],
+    "summary": "Protects individuals against unreasonable searches and seizures and requires warrants to be supported by probable cause and particularity.",
+    "fullText": "The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated, and no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.",
+    "penalties": "Evidence obtained in violation of the Fourth Amendment is generally inadmissible in criminal prosecutions under the Exclusionary Rule (Mapp v. Ohio), and civil damages may be sought under 42 U.S.C. § 1983.",
+    "keywords": ["4th amendment", "fourth amendment", "search", "seizure", "warrant", "probable cause", "traffic stop", "pulled over", "rights"],
+    "officialUrl": "https://congress.gov"
+  }
+]

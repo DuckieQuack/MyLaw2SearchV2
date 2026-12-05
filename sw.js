@@ -1,6 +1,6 @@
 /* sw.js — Offline-First Service Worker for MyLaw2Search V2 */
 
-const CACHE_NAME = 'mylaw2search-v2-cache-v11'
+const CACHE_NAME = 'mylaw2search-v2-cache-v12'
 
 const CORE_ASSETS = [
   './',
@@ -26,6 +26,7 @@ const CORE_ASSETS = [
   './data/ny-hudson-li.json',
   './data/ny-western.json',
   './data/ny-finger-lakes.json',
+  './data/ny-capital-adirondack.json'
 ];
 
 self.addEventListener('install', (event) => {

@@ -67,7 +67,9 @@
         <a href="${DONATE_URL}" target="_blank" rel="noopener noreferrer" style="color: #2b6cb0; font-weight: 600; text-decoration: underline;">☕ Support MyLaw2Search</a>
       </div>
     `;
-    document.body.appendChild(wrapper);
+    const f = document.querySelector('.site-footer');
+f ? f.parentNode.insertBefore(wrapper, f) : document.body.appendChild(wrapper);
+
 
     const container = document.getElementById("dynamic-footer-banner");
 

@@ -5,11 +5,25 @@
     "title": "Assault in the third degree",
     "jurisdiction": "ny-penal",
     "state": "New York",
-    "breadcrumbs": ["NY Penal Law", "Part 3", "Title H", "Article 120", "§ 120.00"],
+    "breadcrumbs": [
+      "NY Penal Law",
+      "Part 3",
+      "Title H",
+      "Article 120",
+      "§ 120.00"
+    ],
     "summary": "Defines misdemeanor assault when a person intentionally, recklessly, or with criminal negligence (using a deadly weapon/dangerous instrument) causes physical injury to another person.",
     "fullText": "A person is guilty of assault in the third degree when:\n1. With intent to cause physical injury to another person, he causes such injury to such person or to a third person; or\n2. He recklessly causes physical injury to another person; or\n3. With criminal negligence, he causes physical injury to another person by means of a deadly weapon or a dangerous instrument.\nAssault in the third degree is a class A misdemeanor.",
     "penalties": "Class A Misdemeanor: Up to 1 year (364 days) in county jail, up to 3 years probation, fine up to $1,000, and potential Order of Protection.",
-    "keywords": ["penal 120", "120.00", "assault", "physical injury", "misdemeanor", "fight", "weapon"],
+    "keywords": [
+      "penal 120",
+      "120.00",
+      "assault",
+      "physical injury",
+      "misdemeanor",
+      "fight",
+      "weapon"
+    ],
     "officialUrl": "https://nysenate.gov"
   },
   {
@@ -18,11 +32,26 @@
     "title": "Petit larceny",
     "jurisdiction": "ny-penal",
     "state": "New York",
-    "breadcrumbs": ["NY Penal Law", "Part 3", "Title J", "Article 155", "§ 155.25"],
+    "breadcrumbs": [
+      "NY Penal Law",
+      "Part 3",
+      "Title J",
+      "Article 155",
+      "§ 155.25"
+    ],
     "summary": "Establishes the offense of petit larceny when a person steals property valued at $1,000 or less.",
     "fullText": "A person is guilty of petit larceny when he steals property.\nPetit larceny is a class A misdemeanor.",
     "penalties": "Class A Misdemeanor: Up to 364 days in county jail, up to 3 years probation, fine up to $1,000, and restitution of stolen property value. (Theft exceeding $1,000 elevates to Grand Larceny under § 155.30+).",
-    "keywords": ["penal 155", "155.25", "petit larceny", "shoplifting", "theft", "steal", "stolen property", "larceny"],
+    "keywords": [
+      "penal 155",
+      "155.25",
+      "petit larceny",
+      "shoplifting",
+      "theft",
+      "steal",
+      "stolen property",
+      "larceny"
+    ],
     "officialUrl": "https://nysenate.gov"
   },
   {
@@ -31,11 +60,26 @@
     "title": "Criminal possession of a weapon in the fourth degree",
     "jurisdiction": "ny-penal",
     "state": "New York",
-    "breadcrumbs": ["NY Penal Law", "Part 3", "Title P", "Article 265", "§ 265.01"],
+    "breadcrumbs": [
+      "NY Penal Law",
+      "Part 3",
+      "Title P",
+      "Article 265",
+      "§ 265.01"
+    ],
     "summary": "Prohibits possession of specified per-se prohibited weapons, firearms without a valid license, or dangerous instruments possessed with intent to use unlawfully against another.",
     "fullText": "A person is guilty of criminal possession of a weapon in the fourth degree when:\n(1) He or she possesses any firearm, electronic dart gun, electronic stun gun, switchblade knife, pilum ballistic knife, metal knuckle knife, cane sword, billy, blackjack, bludgeon, plastic knuckles, metal knuckles, chuka stick, sand bag, sandclub, wrist-brace type slingshot or slungshot, shirken or \"Kung Fu star\"; or\n(2) He possesses any dagger, dangerous knife, dirk, machete, razor, stiletto, imitation pistol, or any other dangerous or deadly instrument or weapon with intent to use the same unlawfully against another.\nCriminal possession of a weapon in the fourth degree is a class A misdemeanor.",
     "penalties": "Class A Misdemeanor: Up to 364 days in county jail, up to 3 years probation, fine up to $1,000, and forfeiture of the weapon. Possession of a loaded firearm outside home/business elevates to a Class C violent felony (§ 265.03).",
-    "keywords": ["penal 265", "265.01", "weapon possession", "firearm", "knife", "stun gun", "knuckles", "cpw"],
+    "keywords": [
+      "penal 265",
+      "265.01",
+      "weapon possession",
+      "firearm",
+      "knife",
+      "stun gun",
+      "knuckles",
+      "cpw"
+    ],
     "officialUrl": "https://nysenate.gov"
   },
   {
@@ -44,12 +88,258 @@
     "title": "Temporary questioning of persons in public places; search for weapons (Stop & Frisk)",
     "jurisdiction": "ny-penal",
     "state": "New York",
-    "breadcrumbs": ["NY Criminal Procedure Law", "Part 2", "Title H", "Article 140", "§ 140.50"],
+    "breadcrumbs": [
+      "NY Criminal Procedure Law",
+      "Part 2",
+      "Title H",
+      "Article 140",
+      "§ 140.50"
+    ],
     "summary": "Authorizes a police officer to stop a person in a public place upon reasonable suspicion of a felony or Penal Law misdemeanor, demand identification/explanation, and frisk outer clothing if the officer reasonably suspects danger of physical injury.",
     "fullText": "1. In addition to the authority provided by this article for making an arrest without a warrant, a police officer may stop a person in a public place located within the geographical area of such officer's employment when he reasonably suspects that such person is committing, has committed or is about to commit either (a) a felony or (b) a misdemeanor defined in the penal law, and may demand of him his name, address and an explanation of his conduct.\n3. When upon stopping a person under circumstances prescribed in subdivisions one and two a police officer or court officer, as the case may be, reasonably suspects that he is in danger of physical injury, he may search such person for a deadly weapon or any instrument, article or substance readily capable of causing serious physical injury and of a sort not ordinarily carried in public places by law-abiding persons.",
     "penalties": "Procedural Authority & Suppression Remedy: Evidence or weapons seized without articulable reasonable suspicion under CPL § 140.50 and People v. De Bour are subject to suppression at a Mapp/Dunaway hearing.",
-    "keywords": ["cpl 140.50", "140.50", "stop and frisk", "reasonable suspicion", "terry stop", "police questioning", "frisk", "search", "de bour"],
+    "keywords": [
+      "cpl 140.50",
+      "140.50",
+      "stop and frisk",
+      "reasonable suspicion",
+      "terry stop",
+      "police questioning",
+      "frisk",
+      "search",
+      "de bour"
+    ],
     "officialUrl": "https://nysenate.gov"
+  },
+  {
+    "id": "ny-penal-vtl-1180-basic-rule-and-maximum-speed-limits",
+    "citation": "VTL § 1180",
+    "title": "Basic Rule and Maximum Speed Limits",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1180"
+    ],
+    "summary": "Prohibits driving at a speed greater than is reasonable and prudent under existing conditions or exceeding posted limits.",
+    "fullText": "Prohibits driving at a speed greater than is reasonable and prudent under existing conditions or exceeding posted limits.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1180",
+      "basic",
+      "rule",
+      "maximum",
+      "speed",
+      "limits"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1180"
+  },
+  {
+    "id": "ny-penal-vtl-1182-speed-contests-and-races-illegal-street-ra",
+    "citation": "VTL § 1182",
+    "title": "Speed Contests and Races (Illegal Street Racing)",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1182"
+    ],
+    "summary": "Prohibits unauthorized speed contests, drag races, or exhibitions of speed on any highway; misdemeanor offense.",
+    "fullText": "Prohibits unauthorized speed contests, drag races, or exhibitions of speed on any highway; misdemeanor offense.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1182",
+      "speed",
+      "contests",
+      "races",
+      "(illegal",
+      "street",
+      "racing)"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1182"
+  },
+  {
+    "id": "ny-penal-vtl-1212-reckless-driving",
+    "citation": "VTL § 1212",
+    "title": "Reckless Driving",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1212"
+    ],
+    "summary": "Defines reckless driving as operating a vehicle in a manner that unreasonably interferes with free and proper use of the public highway.",
+    "fullText": "Defines reckless driving as operating a vehicle in a manner that unreasonably interferes with free and proper use of the public highway.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1212",
+      "reckless",
+      "driving"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1212"
+  },
+  {
+    "id": "ny-penal-pl-135-05-unlawful-imprisonment-in-the-second-degre",
+    "citation": "PL § 135.05",
+    "title": "Unlawful Imprisonment in the Second Degree",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.05"
+    ],
+    "summary": "Knowingly restraining another person without consent (Class A Misdemeanor).",
+    "fullText": "Knowingly restraining another person without consent (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.05",
+      "unlawful",
+      "imprisonment",
+      "second",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.05"
+  },
+  {
+    "id": "ny-penal-pl-135-10-unlawful-imprisonment-in-the-first-degree",
+    "citation": "PL § 135.10",
+    "title": "Unlawful Imprisonment in the First Degree",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.10"
+    ],
+    "summary": "Restraining another person under circumstances exposing them to risk of serious physical injury (Class E Felony).",
+    "fullText": "Restraining another person under circumstances exposing them to risk of serious physical injury (Class E Felony).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.10",
+      "unlawful",
+      "imprisonment",
+      "first",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.10"
+  },
+  {
+    "id": "ny-penal-pl-135-20-kidnapping-in-the-second-degree",
+    "citation": "PL § 135.20",
+    "title": "Kidnapping in the Second Degree",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.20"
+    ],
+    "summary": "Abducting another person with intent to prevent liberation (Class B Felony).",
+    "fullText": "Abducting another person with intent to prevent liberation (Class B Felony).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.20",
+      "kidnapping",
+      "second",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.20"
+  },
+  {
+    "id": "ny-penal-pl-205-30-resisting-arrest",
+    "citation": "PL § 205.30",
+    "title": "Resisting Arrest",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Resisting Arrest, Escape & Obstruction of Governmental Administration",
+      "PL § 205.30"
+    ],
+    "summary": "Intentionally preventing or attempting to prevent a police or peace officer from effecting an authorized arrest (Class A Misdemeanor).",
+    "fullText": "Intentionally preventing or attempting to prevent a police or peace officer from effecting an authorized arrest (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 205.30",
+      "resisting",
+      "arrest"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/205.30"
+  },
+  {
+    "id": "ny-penal-pl-195-05-obstructing-governmental-administration-2",
+    "citation": "PL § 195.05",
+    "title": "Obstructing Governmental Administration (2nd Degree)",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Resisting Arrest, Escape & Obstruction of Governmental Administration",
+      "PL § 195.05"
+    ],
+    "summary": "Intentionally obstructing or preventing a public servant from performing an official function (Class A Misdemeanor).",
+    "fullText": "Intentionally obstructing or preventing a public servant from performing an official function (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 195.05",
+      "obstructing",
+      "governmental",
+      "administration",
+      "(2nd",
+      "degree)"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/195.05"
+  },
+  {
+    "id": "ny-penal-49-cfr-395-3-maximum-driving-time-for-property-carr",
+    "citation": "49 CFR § 395.3",
+    "title": "Maximum Driving Time for Property-Carrying Vehicles",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Hours of Service of Drivers & ELD Rules",
+      "49 CFR § 395.3"
+    ],
+    "summary": "11-hour driving limit after 10 consecutive hours off duty; 14-hour on-duty window; 30-minute break requirement.",
+    "fullText": "11-hour driving limit after 10 consecutive hours off duty; 14-hour on-duty window; 30-minute break requirement.",
+    "penalties": "",
+    "keywords": [
+      "49 cfr § 395.3",
+      "maximum",
+      "driving",
+      "time",
+      "property-carrying",
+      "vehicles"
+    ],
+    "officialUrl": "https://www.ecfr.gov/current/title-49/part-395/section-395.3"
+  },
+  {
+    "id": "ny-penal-49-cfr-395-8-driver-s-record-of-duty-status-rods",
+    "citation": "49 CFR § 395.8",
+    "title": "Driver’s Record of Duty Status (RODS)",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": [
+      "NY Penal / CPL",
+      "Hours of Service of Drivers & ELD Rules",
+      "49 CFR § 395.8"
+    ],
+    "summary": "Requires commercial motor vehicle drivers to record their duty status for each 24-hour period.",
+    "fullText": "Requires commercial motor vehicle drivers to record their duty status for each 24-hour period.",
+    "penalties": "",
+    "keywords": [
+      "49 cfr § 395.8",
+      "driver’s",
+      "record",
+      "duty",
+      "status",
+      "(rods)"
+    ],
+    "officialUrl": "https://www.ecfr.gov/current/title-49/part-395/section-395.8"
   }
 ]
-

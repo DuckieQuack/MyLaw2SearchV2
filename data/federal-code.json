@@ -5,11 +5,256 @@
     "title": "Fourth Amendment — Search and Seizure",
     "jurisdiction": "federal",
     "state": "U.S. Constitution",
-    "breadcrumbs": ["U.S. Constitution", "Bill of Rights", "Amendment IV"],
+    "breadcrumbs": [
+      "U.S. Constitution",
+      "Bill of Rights",
+      "Amendment IV"
+    ],
     "summary": "Protects individuals against unreasonable searches and seizures and requires warrants to be supported by probable cause and particularity.",
     "fullText": "The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated, and no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.",
     "penalties": "Evidence obtained in violation of the Fourth Amendment is generally inadmissible in criminal prosecutions under the Exclusionary Rule (Mapp v. Ohio), and civil damages may be sought under 42 U.S.C. § 1983.",
-    "keywords": ["4th amendment", "fourth amendment", "search", "seizure", "warrant", "probable cause", "traffic stop", "pulled over", "rights"],
+    "keywords": [
+      "4th amendment",
+      "fourth amendment",
+      "search",
+      "seizure",
+      "warrant",
+      "probable cause",
+      "traffic stop",
+      "pulled over",
+      "rights"
+    ],
     "officialUrl": "https://congress.gov"
+  },
+  {
+    "id": "federal-vtl-1180-basic-rule-and-maximum-speed-limits",
+    "citation": "VTL § 1180",
+    "title": "Basic Rule and Maximum Speed Limits",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1180"
+    ],
+    "summary": "Prohibits driving at a speed greater than is reasonable and prudent under existing conditions or exceeding posted limits.",
+    "fullText": "Prohibits driving at a speed greater than is reasonable and prudent under existing conditions or exceeding posted limits.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1180",
+      "basic",
+      "rule",
+      "maximum",
+      "speed",
+      "limits"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1180"
+  },
+  {
+    "id": "federal-vtl-1182-speed-contests-and-races-illegal-street-rac",
+    "citation": "VTL § 1182",
+    "title": "Speed Contests and Races (Illegal Street Racing)",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1182"
+    ],
+    "summary": "Prohibits unauthorized speed contests, drag races, or exhibitions of speed on any highway; misdemeanor offense.",
+    "fullText": "Prohibits unauthorized speed contests, drag races, or exhibitions of speed on any highway; misdemeanor offense.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1182",
+      "speed",
+      "contests",
+      "races",
+      "(illegal",
+      "street",
+      "racing)"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1182"
+  },
+  {
+    "id": "federal-vtl-1212-reckless-driving",
+    "citation": "VTL § 1212",
+    "title": "Reckless Driving",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Speed Restrictions, Reckless Driving & Illegal Street Racing",
+      "VTL § 1212"
+    ],
+    "summary": "Defines reckless driving as operating a vehicle in a manner that unreasonably interferes with free and proper use of the public highway.",
+    "fullText": "Defines reckless driving as operating a vehicle in a manner that unreasonably interferes with free and proper use of the public highway.",
+    "penalties": "",
+    "keywords": [
+      "vtl § 1212",
+      "reckless",
+      "driving"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/VAT/1212"
+  },
+  {
+    "id": "federal-pl-135-05-unlawful-imprisonment-in-the-second-degree",
+    "citation": "PL § 135.05",
+    "title": "Unlawful Imprisonment in the Second Degree",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.05"
+    ],
+    "summary": "Knowingly restraining another person without consent (Class A Misdemeanor).",
+    "fullText": "Knowingly restraining another person without consent (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.05",
+      "unlawful",
+      "imprisonment",
+      "second",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.05"
+  },
+  {
+    "id": "federal-pl-135-10-unlawful-imprisonment-in-the-first-degree",
+    "citation": "PL § 135.10",
+    "title": "Unlawful Imprisonment in the First Degree",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.10"
+    ],
+    "summary": "Restraining another person under circumstances exposing them to risk of serious physical injury (Class E Felony).",
+    "fullText": "Restraining another person under circumstances exposing them to risk of serious physical injury (Class E Felony).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.10",
+      "unlawful",
+      "imprisonment",
+      "first",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.10"
+  },
+  {
+    "id": "federal-pl-135-20-kidnapping-in-the-second-degree",
+    "citation": "PL § 135.20",
+    "title": "Kidnapping in the Second Degree",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Kidnapping, Coercion & Unlawful Imprisonment",
+      "PL § 135.20"
+    ],
+    "summary": "Abducting another person with intent to prevent liberation (Class B Felony).",
+    "fullText": "Abducting another person with intent to prevent liberation (Class B Felony).",
+    "penalties": "",
+    "keywords": [
+      "pl § 135.20",
+      "kidnapping",
+      "second",
+      "degree"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/135.20"
+  },
+  {
+    "id": "federal-pl-205-30-resisting-arrest",
+    "citation": "PL § 205.30",
+    "title": "Resisting Arrest",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Resisting Arrest, Escape & Obstruction of Governmental Administration",
+      "PL § 205.30"
+    ],
+    "summary": "Intentionally preventing or attempting to prevent a police or peace officer from effecting an authorized arrest (Class A Misdemeanor).",
+    "fullText": "Intentionally preventing or attempting to prevent a police or peace officer from effecting an authorized arrest (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 205.30",
+      "resisting",
+      "arrest"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/205.30"
+  },
+  {
+    "id": "federal-pl-195-05-obstructing-governmental-administration-2n",
+    "citation": "PL § 195.05",
+    "title": "Obstructing Governmental Administration (2nd Degree)",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Resisting Arrest, Escape & Obstruction of Governmental Administration",
+      "PL § 195.05"
+    ],
+    "summary": "Intentionally obstructing or preventing a public servant from performing an official function (Class A Misdemeanor).",
+    "fullText": "Intentionally obstructing or preventing a public servant from performing an official function (Class A Misdemeanor).",
+    "penalties": "",
+    "keywords": [
+      "pl § 195.05",
+      "obstructing",
+      "governmental",
+      "administration",
+      "(2nd",
+      "degree)"
+    ],
+    "officialUrl": "https://www.nysenate.gov/legislation/laws/PEN/195.05"
+  },
+  {
+    "id": "federal-49-cfr-395-3-maximum-driving-time-for-property-carry",
+    "citation": "49 CFR § 395.3",
+    "title": "Maximum Driving Time for Property-Carrying Vehicles",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Hours of Service of Drivers & ELD Rules",
+      "49 CFR § 395.3"
+    ],
+    "summary": "11-hour driving limit after 10 consecutive hours off duty; 14-hour on-duty window; 30-minute break requirement.",
+    "fullText": "11-hour driving limit after 10 consecutive hours off duty; 14-hour on-duty window; 30-minute break requirement.",
+    "penalties": "",
+    "keywords": [
+      "49 cfr § 395.3",
+      "maximum",
+      "driving",
+      "time",
+      "property-carrying",
+      "vehicles"
+    ],
+    "officialUrl": "https://www.ecfr.gov/current/title-49/part-395/section-395.3"
+  },
+  {
+    "id": "federal-49-cfr-395-8-driver-s-record-of-duty-status-rods",
+    "citation": "49 CFR § 395.8",
+    "title": "Driver’s Record of Duty Status (RODS)",
+    "jurisdiction": "federal",
+    "state": "Federal",
+    "breadcrumbs": [
+      "U.S. Code",
+      "Hours of Service of Drivers & ELD Rules",
+      "49 CFR § 395.8"
+    ],
+    "summary": "Requires commercial motor vehicle drivers to record their duty status for each 24-hour period.",
+    "fullText": "Requires commercial motor vehicle drivers to record their duty status for each 24-hour period.",
+    "penalties": "",
+    "keywords": [
+      "49 cfr § 395.8",
+      "driver’s",
+      "record",
+      "duty",
+      "status",
+      "(rods)"
+    ],
+    "officialUrl": "https://www.ecfr.gov/current/title-49/part-395/section-395.8"
   }
 ]

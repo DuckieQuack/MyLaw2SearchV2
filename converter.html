@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V1 → V2 JSON Shard Converter — MyLaw2Search V2</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    .conv-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    textarea.code-area {
+      width: 100%;
+      min-height: 210px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      resize: vertical;
+    }
+    .controls-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+    select.shard-select {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff;
+    }
+    .status-pill { font-size: 13px; font-weight: 600; color: var(--green); }
+    .error-pill { font-size: 13px; font-weight: 600; color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">MyLaw<span>2</span>Search <span class="badge-v2">V2 Converter</span></a>
+      <div class="topbar-actions">
+        <a href="index.html" class="pill-btn" style="text-decoration:none;">← Back to Search</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card" style="padding: 24px;">
+      <div class="card-meta">Data Migration Utility</div>
+      <h1 style="margin: 6px 0 8px; font-size: 1.55rem;">Convert V1 <code>.js</code> Statute Files to V2 <code>.json</code> Shards</h1>
+      <p style="font-size: 14px; color: #5f6368; margin-top: 0;">
+        Paste or upload any V1 file (<code>laws.js</code>, <code>ny_traffic_violations.js</code>, <code>ny_penal_and_cpl.js</code>, or <code>dot_regulations.js</code>) below to export clean V2 JSON.
+      </p>
+
+      <div class="conv-grid">
+        <div>
+          <label for="v1Input" style="font-weight:700; font-size:13px; display:block; margin-bottom:6px;">
+            1. Paste V1 JavaScript File Contents (or pick .js file):
+          </label>
+          <div class="controls-row" style="margin-top:0;">
+            <input type="file" id="jsFilePicker" accept=".js,.json,.txt" onchange="loadJsFile(event)" />
+          </div>
+          <textarea id="v1Input" class="code-area" placeholder="Paste window.STATUTE_TREE = [...] or const NY_TRAFFIC_VIOLATIONS = [...] here..."></textarea>
+        </div>
+
+        <div class="controls-row">
+          <label for="targetShard" style="font-weight:700; font-size:13px;">2. Target V2 Shard:</label>
+          <select id="targetShard" class="shard-select">
+            <option value="ny-vtl">data/ny-vtl.json (Traffic / VTL)</option>
+            <option value="ny-penal">data/ny-penal-cpl.json (Penal &amp; Criminal)</option>
+            <option value="dot">data/dot-fmcsa.json (DOT / FMCSA)</option>
+            <option value="federal">data/federal-code.json (Federal Code)</option>
+            <option value="local">data/local-municipal.json (Local &amp; Municipal)</option>
+          </select>
+
+          <button class="action-btn primary" onclick="convertV1ToV2()">⚡ Convert to V2 JSON</button>
+          <span id="convStatus" class="status-pill"></span>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
+            <label for="v2Output" style="font-weight:700; font-size:13px;">3. Clean V2 JSON Output:</label>
+            <div style="display:flex; gap:8px;">
+              <button class="card-btn" id="copyJsonBtn" onclick="copyJsonOutput()">📋 Copy JSON</button>
+              <button class="card-btn read-btn" onclick="downloadJsonOutput()">⬇️ Download .json File</button>
+            </div>
+          </div>
+          <textarea id="v2Output" class="code-area" readonly placeholder="Converted V2 JSON array will appear here..."></textarea>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="js/converter.js"></script>
+</body>
+</html>

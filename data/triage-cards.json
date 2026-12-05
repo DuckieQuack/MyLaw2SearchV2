@@ -1,0 +1,38 @@
+[
+  {
+    "id": "triage-dot-hos",
+    "category": "Commercial Driving (FMCSA)",
+    "title": "DOT 11-Hour Driving & 14-Hour On-Duty Window",
+    "triggers": ["49 cfr 395", "11 hour", "14 hour", "hos", "logbook", "driving limit"],
+    "answer": "Property-carrying CMV drivers may drive a maximum of 11 hours after 10 consecutive hours off duty, and may not drive beyond the 14th consecutive hour after coming on duty. A 30-minute break is required after 8 cumulative hours of driving.",
+    "statuteId": "dot-49-cfr-395-3",
+    "citation": "49 CFR § 395.3"
+  },
+  {
+    "id": "triage-ny-speeding-25",
+    "category": "New York Traffic Law",
+    "title": "Speeding 21–30 MPH Over the Posted Limit (NY)",
+    "triggers": ["speeding 25", "25 over", "25 mph", "1180", "speeding"],
+    "answer": "Under NY VTL § 1180, driving 21 to 30 mph over the posted speed limit carries 6 driver violation points, a $180–$300 fine (plus state surcharge), and triggers a mandatory NY DMV Driver Responsibility Assessment ($300+ over 3 years) if you reach 6 points within 18 months.",
+    "statuteId": "ny-vtl-1180",
+    "citation": "NY VTL § 1180"
+  },
+  {
+    "id": "triage-ny-dwi",
+    "category": "New York Traffic & Criminal Law",
+    "title": "NY DWI vs. DWAI Alcohol Thresholds",
+    "triggers": ["vtl 1192", "dwi", "dwai", "drunk driving", "bac"],
+    "answer": "In New York, a BAC of 0.08% or higher is per se DWI (a misdemeanor for a first offense), while a BAC between 0.05% and 0.07% is DWAI-Alcohol (a traffic infraction). Commercial drivers face a stricter 0.04% BAC limit.",
+    "statuteId": "ny-vtl-1192",
+    "citation": "NY VTL § 1192"
+  },
+  {
+    "id": "triage-4th-amendment",
+    "category": "Constitutional Rights",
+    "title": "Traffic Stops & Vehicle Searches (4th Amendment)",
+    "triggers": ["4th amendment", "fourth amendment", "pulled over", "search", "seizure"],
+    "answer": "Police need reasonable suspicion of a traffic infraction or crime to initiate a stop, and probable cause (or consent/warrant) to search a vehicle's interior. Officers cannot unreasonably prolong a routine traffic stop solely to wait for a drug-sniffing dog without independent reasonable suspicion.",
+    "statuteId": "fed-const-amend-4",
+    "citation": "U.S. Const. Amend. IV"
+  }
+]

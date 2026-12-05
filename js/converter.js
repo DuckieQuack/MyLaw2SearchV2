@@ -1,11 +1,11 @@
-/* js/converter.js — V1 JavaScript to V2 JSON Shard Migration Engine */
+/* js/converter.js — V1-to-V2 Merger & Deduplicator (Preserves Quick Triage IDs) */
 
 const SHARD_DEFAULTS = {
-  'ny-vtl': { state: 'New York', filename: 'ny-vtl.json', rootCrumb: 'NY VTL' },
-  'ny-penal': { state: 'New York', filename: 'ny-penal-cpl.json', rootCrumb: 'NY Penal / CPL' },
-  'dot': { state: 'Federal (DOT/FMCSA)', filename: 'dot-fmcsa.json', rootCrumb: 'Title 49 CFR' },
-  'federal': { state: 'Federal', filename: 'federal-code.json', rootCrumb: 'U.S. Code' },
-  'local': { state: 'New York (Municipal)', filename: 'local-municipal.json', rootCrumb: 'Municipal Code' }
+  'ny-vtl': { state: 'New York', filename: 'ny-vtl.json', path: 'data/ny-vtl.json', rootCrumb: 'NY VTL' },
+  'ny-penal': { state: 'New York', filename: 'ny-penal-cpl.json', path: 'data/ny-penal-cpl.json', rootCrumb: 'NY Penal / CPL' },
+  'dot': { state: 'Federal (DOT/FMCSA)', filename: 'dot-fmcsa.json', path: 'data/dot-fmcsa.json', rootCrumb: 'Title 49 CFR' },
+  'federal': { state: 'Federal', filename: 'federal-code.json', path: 'data/federal-code.json', rootCrumb: 'U.S. Code' },
+  'local': { state: 'New York (Municipal)', filename: 'local-municipal.json', path: 'data/local-municipal.json', rootCrumb: 'Municipal Code' }
 };
 
 function loadJsFile(event) {
@@ -27,6 +27,14 @@ function slugify(str) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60);
+}
+
+function normalizeCitationKey(cit) {
+  // Normalizes "NY VTL § 1180", "VTL 1180", "49 CFR § 395.3", "395.3" for accurate duplicate detection
+  return String(cit || '')
+    .toLowerCase()
+    .replace(/^(ny\s+|new\s+york\s+|federal\s+|us\s+|u\.s\.\s*)/g, '')
+    .replace(/[^a-z0-9.]/g, '');
 }
 
 function extractRecordsFromV1Code(rawCode) {
@@ -105,7 +113,20 @@ function normalizeRecord(raw, shardKey, idx) {
   };
 }
 
-function convertV1ToV2() {
+async function fetchExistingShard(shardKey) {
+  const meta = SHARD_DEFAULTS[shardKey];
+  if (!meta) return [];
+  try {
+    const res = await fetch(`${meta.path}?t=${Date.now()}`);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+async function convertV1ToV2() {
   const rawCode = document.getElementById('v1Input').value.trim();
   const shardKey = document.getElementById('targetShard').value;
   const statusEl = document.getElementById('convStatus');
@@ -118,19 +139,26 @@ function convertV1ToV2() {
   }
 
   try {
+    statusEl.className = 'status-pill';
+    statusEl.textContent = 'Merging with existing V2 starter shard...';
+
+    // 1. Load existing V2 starter records first so Quick Triage IDs stay intact
+    const existingRecords = await fetchExistingShard(shardKey);
+
+    // 2. Parse and flatten V1 records
     const rawItems = extractRecordsFromV1Code(rawCode);
     if (!rawItems.length) {
       throw new Error('No statute array found in pasted code.');
     }
 
-    const flattened = [];
+    const convertedV1 = [];
     rawItems.forEach((entry, i) => {
-      flattened.push(normalizeRecord(entry, shardKey, i));
+      convertedV1.push(normalizeRecord(entry, shardKey, i));
 
       const subs = entry.substatutes || entry.subStatutes || entry.children || [];
       if (Array.isArray(subs)) {
         subs.forEach((sub, sIdx) => {
-          flattened.push(normalizeRecord({
+          convertedV1.push(normalizeRecord({
             ...sub,
             state: sub.state || entry.state,
             officialUrl: sub.officialUrl || sub.url || entry.officialUrl || entry.url,
@@ -144,17 +172,32 @@ function convertV1ToV2() {
       }
     });
 
-    const seen = new Set();
-    const deduped = flattened.filter(item => {
-      const key = `${item.citation.toLowerCase()}|${item.title.toLowerCase()}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    // 3. Merge: Existing V2 starter items take priority; append unique V1 items
+    const seenIds = new Set();
+    const seenCitations = new Set();
+    const merged = [];
 
-    outputEl.value = JSON.stringify(deduped, null, 2);
+    for (const starter of existingRecords) {
+      seenIds.add(starter.id);
+      seenCitations.add(normalizeCitationKey(starter.citation));
+      merged.push(starter);
+    }
+
+    let addedCount = 0;
+    for (const candidate of convertedV1) {
+      const citKey = normalizeCitationKey(candidate.citation);
+      if (seenIds.has(candidate.id) || (citKey && seenCitations.has(citKey))) {
+        continue;
+      }
+      seenIds.add(candidate.id);
+      if (citKey) seenCitations.add(citKey);
+      merged.push(candidate);
+      addedCount++;
+    }
+
+    outputEl.value = JSON.stringify(merged, null, 2);
     statusEl.className = 'status-pill';
-    statusEl.textContent = `✓ Converted ${deduped.length} clean V2 statutes!`;
+    statusEl.textContent = `✓ Merged! Kept ${existingRecords.length} starter items + added ${addedCount} new V1 statutes (${merged.length} total).`;
   } catch (err) {
     statusEl.className = 'error-pill';
     statusEl.textContent = `Error: ${err.message}`;

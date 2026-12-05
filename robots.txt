@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /converter.html
+
+Sitemap: https://mylaw2search.duckdns.org/sitemap.xml

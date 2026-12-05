@@ -1,0 +1,28 @@
+[
+  {
+    "id": "dot-49-cfr-395-3",
+    "citation": "49 CFR § 395.3",
+    "title": "Maximum driving time for property-carrying vehicles",
+    "jurisdiction": "dot",
+    "state": "Federal (DOT/FMCSA)",
+    "breadcrumbs": ["Title 49", "Subtitle B", "Chapter III", "Part 395", "§ 395.3"],
+    "summary": "Sets the 11-hour driving limit, 14-hour on-duty window following 10 consecutive hours off duty, and mandatory 30-minute break after 8 cumulative hours of driving.",
+    "fullText": "Subject to the exceptions and exemptions in § 395.1:\n(a)(1) Start of work shift. A driver may not drive without first taking 10 consecutive hours off duty;\n(2) 14-hour period. A driver may not drive after a period of 14 consecutive hours after coming on-duty following 10 consecutive hours off-duty. The 14-consecutive-hour period may not be extended by off-duty time, meal stops, or fuel stops (except under qualifying split-sleeper berth provisions in § 395.1(g));\n(3) Driving time and rest breaks. (i) Driving time: A driver may drive a total of 11 hours during the period specified in paragraph (a)(2) of this section.\n(ii) Rest breaks: Except for drivers who qualify for either of the short-haul exceptions in § 395.1(e)(1) or (2), driving is not permitted if more than 8 hours of driving time have passed without at least a consecutive 30-minute interruption in driving status. A 30-minute break may be satisfied by any non-driving period of 30 consecutive minutes (on-duty not driving, off-duty, or sleeper berth).",
+    "penalties": "Immediate 10-hour Out-of-Service (OOS) order at roadside inspection, CSA Hours-of-Service BASIC severity points (up to 7 points), and federal civil penalties against driver and carrier.",
+    "keywords": ["49 cfr 395", "395.3", "11 hour rule", "14 hour window", "30 minute break", "hos", "hours of service", "logbook", "eld", "driving limit"],
+    "officialUrl": "https://ecfr.gov"
+  },
+  {
+    "id": "dot-49-cfr-396-11",
+    "citation": "49 CFR § 396.11",
+    "title": "Driver vehicle inspection report(s) (DVIR)",
+    "jurisdiction": "dot",
+    "state": "Federal (DOT/FMCSA)",
+    "breadcrumbs": ["Title 49", "Subtitle B", "Chapter III", "Part 396", "§ 396.11"],
+    "summary": "Requires commercial motor vehicle drivers to prepare a written post-trip inspection report at the completion of each day's work if any safety defect or deficiency is discovered.",
+    "fullText": "(a) Equipment provided by motor carrier. (1) Report required. Every motor carrier shall require its drivers to report, and every driver shall prepare a report in writing at the completion of each day's work on each vehicle operated, except for intermodal equipment tendered by an intermodal equipment provider. The report shall cover at least the following parts and accessories: Service brakes including trailer brake connections; Parking brake; Steering mechanism; Lighting devices and reflectors; Tires; Horn; Windshield wipers; Rear vision mirrors; Coupling devices; Wheels and rims; Emergency equipment.\n(2) Report content. (i) The report must identify the vehicle and list any defect or deficiency discovered by or reported to the driver which would affect the safety of operation of the vehicle or result in its mechanical breakdown. If a driver operates more than one vehicle during the day, a report must be prepared for each vehicle operated. Drivers are not required to prepare a report if no defect or deficiency is discovered by or reported to the driver.",
+    "penalties": "CSA Vehicle Maintenance BASIC points; operating a vehicle with an uncorrected safety-critical defect can result in an immediate roadside Out-of-Service order.",
+    "keywords": ["49 cfr 396", "396.11", "dvir", "vehicle inspection", "post trip", "pre trip", "defects", "brakes", "tires"],
+    "officialUrl": "https://ecfr.gov"
+  }
+]

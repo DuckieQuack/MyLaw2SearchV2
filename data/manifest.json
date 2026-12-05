@@ -17,13 +17,19 @@
       "id": "ny-penal",
       "file": "data/ny-penal-cpl.json",
       "label": "New York Penal Law & CPL",
-      "triggers": ["penal", "cpl", "assault", "120", "larceny", "155", "weapons", "265", "arrest", "felony", "misdemeanor", "possession"]
+      "triggers": ["penal", "cpl", "assault", "120", "larceny", "155", "weapons", "265", "arrest", "felony", "misdemeanor", "possession", "stop and frisk", "140.50"]
     },
     {
       "id": "federal",
       "file": "data/federal-code.json",
       "label": "U.S. Code & Constitutional Law",
       "triggers": ["usc", "u.s.c.", "constitution", "amendment", "4th amendment", "fourth amendment", "search", "seizure", "federal", "civil rights", "1983"]
+    },
+    {
+      "id": "local",
+      "file": "data/local-municipal.json",
+      "label": "Local & Municipal Ordinances",
+      "triggers": ["local", "municipal", "ordinance", "city", "county", "binghamton", "broome", "nyc", "new york city", "noise", "alternate side", "winter parking", "truck route"]
     }
   ]
 }

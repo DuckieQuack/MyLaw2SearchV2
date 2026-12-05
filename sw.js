@@ -1,6 +1,6 @@
 /* sw.js — Offline-First Service Worker for MyLaw2Search V2 */
 
-const CACHE_NAME = 'mylaw2search-v2-cache-v15';
+const CACHE_NAME = 'mylaw2search-v2-cache-v16';
 
 const CORE_ASSETS = [
   './',

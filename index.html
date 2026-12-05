@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyLaw2Search V2 — Fast Federal, State, Local & DOT Law Engine</title>
+  <meta name="description" content="Instant full-text search across Federal, DOT/FMCSA, State, and Municipal statutes with plain-English triage and research folders." />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" onclick="resetHome(event)">
+        MyLaw<span>2</span>Search <span class="badge-v2">V2</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="locBtn" class="pill-btn" onclick="detectLocation()">📍 Set Location</button>
+        <button id="folderToggleBtn" class="pill-btn folder-btn" onclick="toggleFolderDrawer()">
+          📁 Research Folder (<span id="folderCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Search & Results Container -->
+  <main class="container">
+    <section class="hero">
+      <h1>Instant Legal &amp; Statutory Lookup</h1>
+      <p class="subtitle">Search 49 CFR, NY VTL, Penal Law, U.S. Code, or describe a real-world situation.</p>
+
+      <!-- Search Input -->
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Try '49 CFR 395', 'speeding 25 over', 'VTL 1192', or '4th amendment'..." 
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') runSearch()" 
+        />
+        <button id="clearSearchBtn" class="clear-btn hidden" onclick="clearSearch()" title="Clear search">✕</button>
+        <button id="searchBtn" class="search-btn" onclick="runSearch()">Search</button>
+      </div>
+
+      <!-- Quick Scenario Chips -->
+      <div class="quick-chips">
+        <span class="chip-label">Quick lookups:</span>
+        <button class="chip" onclick="quickQuery('49 CFR 395')">DOT 11/14-Hr Rule</button>
+        <button class="chip" onclick="quickQuery('VTL 1192')">NY DWI / DWAI</button>
+        <button class="chip" onclick="quickQuery('speeding 25 over')">25+ MPH Speeding</button>
+        <button class="chip" onclick="quickQuery('49 CFR 396')">Vehicle Inspection</button>
+        <button class="chip" onclick="quickQuery('4th amendment')">Traffic Stop Rights</button>
+      </div>
+
+      <!-- Jurisdiction Filters -->
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All Sources</button>
+        <button class="filter-btn" onclick="setFilter('dot', this)">DOT / FMCSA</button>
+        <button class="filter-btn" onclick="setFilter('federal', this)">Federal Code</button>
+        <button class="filter-btn" onclick="setFilter('ny-vtl', this)">Traffic (VTL)</button>
+        <button class="filter-btn" onclick="setFilter('ny-penal', this)">Penal &amp; Criminal</button>
+        <button class="filter-btn" onclick="setFilter('local', this)">Local &amp; Municipal</button>
+      </div>
+    </section>
+
+    <!-- Status & Active Location Bar -->
+    <div id="statusBar" class="status-bar">
+      <span id="locationStatus">Jurisdiction: <strong>New York &amp; Federal (Default)</strong></span>
+      <span id="resultStats"></span>
+    </div>
+
+    <!-- Quick Triage Answer Card (Pinned for real-world scenarios) -->
+    <section id="triageContainer" class="triage-container hidden"></section>
+
+    <!-- Unified Search Results -->
+    <section id="results" class="results-list"></section>
+  </main>
+
+  <!-- Slide-Over Full-Text Statute Reader Drawer -->
+  <div id="drawerBackdrop" class="backdrop hidden" onclick="closeAllDrawers()"></div>
+  
+  <aside id="readerDrawer" class="drawer hidden" aria-label="Statute Reader">
+    <div class="drawer-header">
+      <div id="readerBreadcrumbs" class="breadcrumbs"></div>
+      <button class="close-drawer-btn" onclick="closeAllDrawers()">✕ Close</button>
+    </div>
+    <div id="readerBody" class="drawer-body">
+      <!-- Populated dynamically by js/reader-drawer.js -->
+    </div>
+    <div class="drawer-footer">
+      <button id="readerCopyBtn" class="action-btn">📋 Copy Citation</button>
+      <button id="readerShareBtn" class="action-btn">🔗 Copy Direct Link</button>
+      <button id="readerSaveBtn" class="action-btn primary">➕ Save to Folder</button>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Research Folder Drawer -->
+  <aside id="folderDrawer" class="drawer hidden" aria-label="Research Folder">
+    <div class="drawer-header">
+      <strong>📁 Saved Research Folder</strong>
+      <button class="close-drawer-btn" onclick="closeAllDrawers()">✕ Close</button>
+    </div>
+    <div id="folderBody" class="drawer-body">
+      <p class="empty-msg">No statutes saved yet. Click "Save to Folder" on any statute to build a printable research packet.</p>
+    </div>
+    <div class="drawer-footer">
+      <button class="action-btn danger" onclick="clearFolder()">🗑️ Clear All</button>
+      <button class="action-btn primary" onclick="exportResearchPacket()">🖨️ Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="about.html">About</a> •
+      <a href="privacy.html">Privacy Policy</a> •
+      <a href="terms.html">Terms of Use</a> •
+      <a href="advertise.html">Advertise</a> •
+      <a href="mailto:MyLaw2Search.Team@Gmail.com">Contact</a>
+    </div>
+    <p>
+      <strong>Disclaimer:</strong> MyLaw2Search provides public statutory and regulatory text for informational purposes only and does not constitute legal advice. Always verify current statutes with an official government source or licensed attorney.
+    </p>
+  </footer>
+
+  <!-- Modular V2 Scripts -->
+  <script src="js/folder.js"></script>
+  <script src="js/reader-drawer.js"></script>
+  <script src="js/search-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

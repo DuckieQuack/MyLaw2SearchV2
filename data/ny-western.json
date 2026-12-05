@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "local-erie-county-buffalo",
+    "citation": "Erie County Local Laws & City of Buffalo Code (Ch. 307 & Ch. 413)",
+    "title": "Erie County Local Laws & City of Buffalo Winter Snow Parking & Sidewalk Rules",
+    "jurisdiction": "local",
+    "state": "Erie County, NY",
+    "breadcrumbs": ["Erie County Code", "City of Buffalo, Amherst & Cheektowaga", "Traffic, Snow & Noise"],
+    "summary": "Governs Erie County local laws (item pricing, county parks, highway permits) and City of Buffalo / Amherst / Cheektowaga winter bus-route parking bans (November 15–April 1), 24-hour sidewalk snow clearing, and noise control.",
+    "fullText": "Encompasses Erie County enacted Local Laws alongside City of Buffalo, Town of Amherst, Town of Cheektowaga, and Town of Tonawanda ordinances enforcing winter overnight bus-route parking prohibitions (1:30 a.m. to 7:00 a.m., November 15 through April 1), declared snow-storm parking bans, mandatory sidewalk snow/ice removal within 24 hours, and nighttime amplified sound limits.",
+    "penalties": "Buffalo Parking Violations Bureau fines, immediate vehicle towing during lake-effect snow emergencies, and local court code enforcement fines.",
+    "keywords": ["erie county", "buffalo", "amherst", "cheektowaga", "tonawanda", "west seneca", "lancaster", "winter parking", "snow ban", "bus route", "local law"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-niagara-county-falls-lockport",
+    "citation": "Niagara County Local Laws & Niagara Falls / Lockport / North Tonawanda Codes",
+    "title": "Niagara County Local Laws & Niagara Falls / Lockport / North Tonawanda Winter Parking",
+    "jurisdiction": "local",
+    "state": "Niagara County, NY",
+    "breadcrumbs": ["Niagara County Code", "Niagara Falls, Lockport & North Tonawanda", "Traffic & Property"],
+    "summary": "Covers Niagara County local laws, county park/refuse rules, and winter overnight street parking bans, alternate-side parking, and sidewalk snow clearing in Niagara Falls, Lockport, and North Tonawanda.",
+    "fullText": "Includes Niagara County enacted Local Laws and municipal codes in the Cities of Niagara Falls, Lockport, and North Tonawanda regulating winter overnight street parking prohibitions (November 15 through April 1), snow-emergency routes, 24-hour sidewalk snow/ice clearing, grass/weed height limits, and residential noise restrictions.",
+    "penalties": "Municipal parking summons, snow-plow obstruction towing fees, and City Court violation fines.",
+    "keywords": ["niagara county", "niagara falls", "lockport", "north tonawanda", "winter parking", "alternate side", "snow removal", "local law"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-chautauqua-county-jamestown-dunkirk",
+    "citation": "Chautauqua County Local Laws & Jamestown / Dunkirk / Fredonia Codes",
+    "title": "Chautauqua County Local Laws & Jamestown / Dunkirk / Fredonia Alternate-Side Parking",
+    "jurisdiction": "local",
+    "state": "Chautauqua County, NY",
+    "breadcrumbs": ["Chautauqua County Code", "Jamestown, Dunkirk & Fredonia", "Traffic & Municipal"],
+    "summary": "Governs Chautauqua County local laws, Chautauqua Lake navigation/watershed rules, and winter alternate-side parking and lake-effect snow clearing in Jamestown, Dunkirk, and Fredonia.",
+    "fullText": "Encompasses Chautauqua County enacted Local Laws (Chautauqua Lake speed/boating regulations, occupancy tax, and landfill rules) alongside City of Jamestown, City of Dunkirk, and Village of Fredonia ordinances enforcing winter alternate-side street parking (November 1 through April 1), sidewalk snow removal, and nighttime noise control.",
+    "penalties": "Municipal parking citations, vehicle towing at owner's expense during snow emergencies, and local court fines.",
+    "keywords": ["chautauqua county", "jamestown", "dunkirk", "fredonia", "alternate side", "winter parking", "lake effect", "snow removal", "local law"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-cattaraugus-county-olean-salamanca",
+    "citation": "Cattaraugus County Local Laws & Olean / Salamanca / Ellicottville Codes",
+    "title": "Cattaraugus County Local Laws & Olean / Salamanca Winter Parking & Snow Rules",
+    "jurisdiction": "local",
+    "state": "Cattaraugus County, NY",
+    "breadcrumbs": ["Cattaraugus County Code", "Olean, Salamanca & Ellicottville", "Traffic & Municipal"],
+    "summary": "Covers Cattaraugus County local laws, transfer station/highway rules, and winter overnight street parking bans and sidewalk snow clearing in Olean, Salamanca, and Ellicottville.",
+    "fullText": "Includes Cattaraugus County enacted Local Laws and municipal ordinances in the Cities of Olean and Salamanca and Village of Ellicottville regulating overnight winter street parking bans (November 15 through April 1), 24-hour sidewalk snow/ice clearing, open-container restrictions, and prohibitions on pushing driveway snow into streets.",
+    "penalties": "Municipal parking tickets, snow-emergency towing fees, and City/Village Court violation fines.",
+    "keywords": ["cattaraugus county", "olean", "salamanca", "ellicottville", "gowanda", "winter parking", "snow removal", "local law"],
+    "officialUrl": "https://ecode360.com"
+  },
+  {
+    "id": "local-allegany-county-wellsville-alfred",
+    "citation": "Allegany County Local Laws & Wellsville / Alfred / Cuba Codes",
+    "title": "Allegany County Local Laws & Wellsville / Alfred Winter Overnight Parking",
+    "jurisdiction": "local",
+    "state": "Allegany County, NY",
+    "breadcrumbs": ["Allegany County Code", "Wellsville, Alfred & Cuba", "Traffic & Municipal"],
+    "summary": "Governs Allegany County local laws, landfill/highway permits, and winter overnight street parking bans, noise control, and sidewalk snow removal in Wellsville, Alfred, and Cuba.",
+    "fullText": "Encompasses Allegany County enacted Local Laws alongside Village of Wellsville, Village of Alfred, and Village of Cuba codes regulating seasonal overnight winter street parking prohibitions (typically 2:00 a.m. to 6:00 a.m., November 1 through April 1), mandatory sidewalk snow/ice clearing, open alcohol containers, and residential noise limits.",
+    "penalties": "Village parking citations, vehicle towing during snow plowing operations, and local justice court fines.",
+    "keywords": ["allegany county", "wellsville", "alfred", "cuba", "belmont", "winter parking", "overnight parking", "snow removal", "local law"],
+    "officialUrl": "https://ecode360.com"
+  }
+]

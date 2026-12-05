@@ -1,1 +1,55 @@
-[]
+[
+  {
+    "id": "ny-penal-120-00",
+    "citation": "NY Penal Law § 120.00",
+    "title": "Assault in the third degree",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": ["NY Penal Law", "Part 3", "Title H", "Article 120", "§ 120.00"],
+    "summary": "Defines misdemeanor assault when a person intentionally, recklessly, or with criminal negligence (using a deadly weapon/dangerous instrument) causes physical injury to another person.",
+    "fullText": "A person is guilty of assault in the third degree when:\n1. With intent to cause physical injury to another person, he causes such injury to such person or to a third person; or\n2. He recklessly causes physical injury to another person; or\n3. With criminal negligence, he causes physical injury to another person by means of a deadly weapon or a dangerous instrument.\nAssault in the third degree is a class A misdemeanor.",
+    "penalties": "Class A Misdemeanor: Up to 1 year (364 days) in county jail, up to 3 years probation, fine up to $1,000, and potential Order of Protection.",
+    "keywords": ["penal 120", "120.00", "assault", "physical injury", "misdemeanor", "fight", "weapon"],
+    "officialUrl": "https://nysenate.gov"
+  },
+  {
+    "id": "ny-penal-155-25",
+    "citation": "NY Penal Law § 155.25",
+    "title": "Petit larceny",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": ["NY Penal Law", "Part 3", "Title J", "Article 155", "§ 155.25"],
+    "summary": "Establishes the offense of petit larceny when a person steals property valued at $1,000 or less.",
+    "fullText": "A person is guilty of petit larceny when he steals property.\nPetit larceny is a class A misdemeanor.",
+    "penalties": "Class A Misdemeanor: Up to 364 days in county jail, up to 3 years probation, fine up to $1,000, and restitution of stolen property value. (Theft exceeding $1,000 elevates to Grand Larceny under § 155.30+).",
+    "keywords": ["penal 155", "155.25", "petit larceny", "shoplifting", "theft", "steal", "stolen property", "larceny"],
+    "officialUrl": "https://nysenate.gov"
+  },
+  {
+    "id": "ny-penal-265-01",
+    "citation": "NY Penal Law § 265.01",
+    "title": "Criminal possession of a weapon in the fourth degree",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": ["NY Penal Law", "Part 3", "Title P", "Article 265", "§ 265.01"],
+    "summary": "Prohibits possession of specified per-se prohibited weapons, firearms without a valid license, or dangerous instruments possessed with intent to use unlawfully against another.",
+    "fullText": "A person is guilty of criminal possession of a weapon in the fourth degree when:\n(1) He or she possesses any firearm, electronic dart gun, electronic stun gun, switchblade knife, pilum ballistic knife, metal knuckle knife, cane sword, billy, blackjack, bludgeon, plastic knuckles, metal knuckles, chuka stick, sand bag, sandclub, wrist-brace type slingshot or slungshot, shirken or \"Kung Fu star\"; or\n(2) He possesses any dagger, dangerous knife, dirk, machete, razor, stiletto, imitation pistol, or any other dangerous or deadly instrument or weapon with intent to use the same unlawfully against another.\nCriminal possession of a weapon in the fourth degree is a class A misdemeanor.",
+    "penalties": "Class A Misdemeanor: Up to 364 days in county jail, up to 3 years probation, fine up to $1,000, and forfeiture of the weapon. Possession of a loaded firearm outside home/business elevates to a Class C violent felony (§ 265.03).",
+    "keywords": ["penal 265", "265.01", "weapon possession", "firearm", "knife", "stun gun", "knuckles", "cpw"],
+    "officialUrl": "https://nysenate.gov"
+  },
+  {
+    "id": "ny-cpl-140-50",
+    "citation": "NY CPL § 140.50",
+    "title": "Temporary questioning of persons in public places; search for weapons (Stop & Frisk)",
+    "jurisdiction": "ny-penal",
+    "state": "New York",
+    "breadcrumbs": ["NY Criminal Procedure Law", "Part 2", "Title H", "Article 140", "§ 140.50"],
+    "summary": "Authorizes a police officer to stop a person in a public place upon reasonable suspicion of a felony or Penal Law misdemeanor, demand identification/explanation, and frisk outer clothing if the officer reasonably suspects danger of physical injury.",
+    "fullText": "1. In addition to the authority provided by this article for making an arrest without a warrant, a police officer may stop a person in a public place located within the geographical area of such officer's employment when he reasonably suspects that such person is committing, has committed or is about to commit either (a) a felony or (b) a misdemeanor defined in the penal law, and may demand of him his name, address and an explanation of his conduct.\n3. When upon stopping a person under circumstances prescribed in subdivisions one and two a police officer or court officer, as the case may be, reasonably suspects that he is in danger of physical injury, he may search such person for a deadly weapon or any instrument, article or substance readily capable of causing serious physical injury and of a sort not ordinarily carried in public places by law-abiding persons.",
+    "penalties": "Procedural Authority & Suppression Remedy: Evidence or weapons seized without articulable reasonable suspicion under CPL § 140.50 and People v. De Bour are subject to suppression at a Mapp/Dunaway hearing.",
+    "keywords": ["cpl 140.50", "140.50", "stop and frisk", "reasonable suspicion", "terry stop", "police questioning", "frisk", "search", "de bour"],
+    "officialUrl": "https://nysenate.gov"
+  }
+]
+
